@@ -33,7 +33,7 @@ jobs:
           pip install -q --upgrade pip setuptools wheel
           pip install -q buildozer "cython<3" virtualenv
 
-      - name: Set up Android SDK (stable build-tools only)
+      - name: Set up Android SDK
         run: |
           SDK=$HOME/android-sdk
           mkdir -p $SDK/cmdline-tools
@@ -48,5 +48,11 @@ jobs:
           $SDK/cmdline-tools/latest/bin/sdkmanager --sdk_root=$SDK \
             "platform-tools" "platforms;android-33" "build-tools;34.0.0" > /dev/null
           ls $SDK/build-tools
-          cd "$GITHUB_WORKSPACE"
-          sed -i
+
+      - name: Build APK
+        run: buildozer android debug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: healthmonitor-apk
+          path: bin/*.apk
