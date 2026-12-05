@@ -12,6 +12,8 @@ android.api = 33
 android.minapi = 24
 android.archs = arm64-v8a
 android.ndk = 25b
+android.sdk_path = /home/runner/android-sdk
+android.skip_update = True
 android.accept_sdk_license = True
 p4a.branch = v2024.01.21
 
